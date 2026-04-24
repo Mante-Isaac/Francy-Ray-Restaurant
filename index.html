@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fancy Ray Restaurant – Experience Taste Like Never Before</title>
+  <meta name="description" content="Fancy Ray Restaurant in Atwima Brofoyedur, Ghana. Premium dining with local and continental cuisine. Reserve your table today." />
+  <meta name="keywords" content="Fancy Ray Restaurant, Ghana restaurant, Atwima Brofoyedur, fine dining, local dishes, continental meals" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --gold-pale: #f5e6b8;
+      --black: #0a0804;
+      --black-mid: #110e08;
+      --black-soft: #1a1509;
+      --charcoal: #232015;
+      --warm-dark: #2e2512;
+      --warm-brown: #3d3018;
+      --text-main: #f0e8d0;
+      --text-muted: #9e8e6a;
+      --text-dim: #6b5c3e;
+      --border: rgba(201,168,76,0.2);
+      --border-soft: rgba(201,168,76,0.1);
+      --shadow-gold: 0 0 40px rgba(201,168,76,0.15);
+      --shadow-deep: 0 20px 60px rgba(0,0,0,0.6);
+      --radius: 2px;
+    }
+
+```
+[data-theme="light"] {
+  --gold: #a07830;
+  --gold-light: #c9a84c;
+  --gold-pale: #7a5a18;
+  --black: #faf6ee;
+  --black-mid: #f4ede0;
+  --black-soft: #ede4d0;
+  --charcoal: #e4d8be;
+  --warm-dark: #d9caa8;
+  --warm-brown: #c8b888;
+  --text-main: #1a1208;
+  --text-muted: #5a4820;
+  --text-dim: #8a7040;
+  --border: rgba(120,80,20,0.3);
+  --border-soft: rgba(120,80,20,0.15);
+  --shadow-gold: 0 0 40px rgba(160,120,48,0.2);
+  --shadow-deep: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text-main);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── SELECTION ── */
+::selection { background: var(--gold); color: var(--black); }
+
+/* ────────────────── NAV ────────────────── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 24px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.4s ease;
+}
+#navbar.scrolled {
+  background: rgba(10,8,4,0.96);
+  backdrop-filter: blur(20px);
+  padding: 16px 5%;
+  border-bottom: 1px solid var(--border);
+}
+[data-theme="light"] #navbar.scrolled {
+  background: rgba(250,246,238,0.97);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 2.5vw, 24px);
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  display: flex; flex-direction: column; line-height: 1.1;
+}
+.nav-logo span { font-size: 9px; letter-spacing: 0.35em; color: var(--text-muted); font-family: 'Jost', sans-serif; font-weight: 300; text-transform: uppercase; }
+.nav-links {
+  display: flex; align-items: center; gap: 36px; list-style: none;
+}
+.nav-links a {
+  font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none;
+  transition: color 0.3s; position: relative; padding-bottom: 4px;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; align-items: center; gap: 16px; }
+.btn-reserve-nav {
+  padding: 10px 24px; border: 1px solid var(--gold); color: var(--gold);
+  font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.2em;
+  text-transform: uppercase; text-decoration: none; background: transparent;
+  cursor: pointer; transition: all 0.3s;
+}
+.btn-reserve-nav:hover { background: var(--gold); color: var(--black); }
+.theme-toggle {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text-muted); cursor: pointer;
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; transition: all 0.3s;
+}
+.theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.hamburger span { width: 24px; height: 1.5px; background: var(--text-main); transition: all 0.3s; display: block; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+/* Mobile Nav */
+.mobile-nav {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 999;
+  background: var(--black); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 32px;
+  transform: translateX(100%); transition: transform 0.4s ease;
+}
+.mobile-nav.open { transform: translateX(0); }
+.mobile-nav a {
+  font-family: 'Playfair Display', serif; font-size: clamp(28px, 6vw, 44px);
+  color: var(--text-main); text-decoration: none; transition: color 0.3s;
+}
+.mobile-nav a:hover { color: var(--gold); }
+
+/* ────────────────── HERO ────────────────── */
+#hero {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(10,8,4,0.3) 0%, rgba(10,8,4,0.5) 50%, rgba(10,8,4,0.95) 100%),
+    url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85') center/cover no-repeat;
+  transform: scale(1.05);
+  transition: transform 8s ease;
+}
+#hero.loaded .hero-bg { transform: scale(1); }
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  padding: 0 5%; max-width: 900px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px;
+  opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+}
+.hero-badge::before, .hero-badge::after {
+  content: ''; flex: 1; height: 1px; width: 40px; background: var(--gold); opacity: 0.5;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 9vw, 100px);
+  font-weight: 700; line-height: 1.0;
+  color: var(--text-main); margin-bottom: 8px;
+  opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+}
+.hero-title em { font-style: italic; color: var(--gold-light); display: block; }
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 300; font-style: italic; color: var(--text-muted);
+  margin-bottom: 48px; letter-spacing: 0.02em;
+  opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+}
+.hero-ctas {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+}
+.btn-primary {
+  padding: 16px 40px; background: var(--gold); color: var(--black);
+  font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.25em;
+  text-transform: uppercase; text-decoration: none; font-weight: 500;
+  transition: all 0.3s; display: inline-block; cursor: pointer; border: none;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+.btn-secondary {
+  padding: 16px 40px; background: transparent; color: var(--text-main);
+  border: 1px solid rgba(240,232,208,0.4); font-family: 'Jost', sans-serif;
+  font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+  text-decoration: none; transition: all 0.3s; display: inline-block;
+  cursor: pointer; font-weight: 400;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--text-dim); font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+  opacity: 0; animation: fadeIn 1s 1.5s forwards;
+}
+.scroll-line {
+  width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s infinite;
+}
+@keyframes scrollPulse { 0%,100%{height:50px;opacity:0.6} 50%{height:70px;opacity:1} }
+
+/* ────────────────── SECTION BASE ────────────────── */
+section { padding: clamp(80px, 10vw, 140px) 5%; }
+.section-label {
+  font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px; display: block;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 700; color: var(--text-main);
+  line-height: 1.15; margin-bottom: 20px;
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+.section-sub {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(16px, 1.8vw, 20px);
+  color: var(--text-muted); font-style: italic; font-weight: 300;
+  max-width: 560px; line-height: 1.8;
+}
+.gold-rule {
+  width: 60px; height: 1px; background: var(--gold);
+  margin: 28px 0; opacity: 0.6;
+}
+.gold-rule.center { margin: 28px auto; }
+.text-center { text-align: center; }
+.text-center .section-sub { margin: 0 auto; }
+.container { max-width: 1300px; margin: 0 auto; }
+
+/* ────────────────── ABOUT ────────────────── */
+#about { background: var(--black-mid); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 80px);
+  align-items: center; max-width: 1200px; margin: 0 auto;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img-main {
+  width: 100%; aspect-ratio: 4/5; object-fit: cover;
+  display: block;
+}
+.about-img-accent {
+  position: absolute; bottom: -30px; right: -30px;
+  width: 55%; aspect-ratio: 1; object-fit: cover;
+  border: 4px solid var(--black-mid);
+}
+.about-badge-float {
+  position: absolute; top: 30px; left: -20px;
+  background: var(--gold); color: var(--black);
+  padding: 20px 24px; text-align: center;
+}
+.about-badge-float .num {
+  font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; display: block; line-height: 1;
+}
+.about-badge-float .lbl { font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
+.about-text p {
+  color: var(--text-muted); margin-bottom: 20px; font-size: 15px; line-height: 1.9;
+}
+.about-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px;
+  border-top: 1px solid var(--border); padding-top: 32px;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 40px);
+  color: var(--gold); font-weight: 700; display: block; line-height: 1;
+}
+.stat-lbl { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-top: 6px; }
+
+/* ────────────────── MENU ────────────────── */
+#menu { background: var(--black-soft); }
+.menu-tabs {
+  display: flex; gap: 0; justify-content: center;
+  margin: 48px 0; border: 1px solid var(--border); width: fit-content; margin: 48px auto;
+  flex-wrap: wrap;
+}
+.menu-tab {
+  padding: 14px 32px; background: transparent; border: none;
+  font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--text-muted); cursor: pointer;
+  transition: all 0.3s; border-right: 1px solid var(--border);
+}
+.menu-tab:last-child { border-right: none; }
+.menu-tab.active, .menu-tab:hover { background: var(--gold); color: var(--black); }
+.menu-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 2px; max-width: 1200px; margin: 0 auto;
+}
+.menu-panel { display: none; }
+.menu-panel.active { display: contents; }
+.menu-item {
+  background: var(--charcoal); padding: 28px 32px;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 20px; transition: background 0.3s; cursor: default;
+  position: relative; overflow: hidden;
+}
+.menu-item::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--gold); transform: scaleY(0); transition: transform 0.3s;
+  transform-origin: bottom;
+}
+.menu-item:hover { background: var(--warm-dark); }
+.menu-item:hover::before { transform: scaleY(1); }
+.menu-item-info h4 {
+  font-family: 'Playfair Display', serif; font-size: 17px; color: var(--text-main);
+  font-weight: 600; margin-bottom: 6px;
+}
+.menu-item-info p { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+.menu-item-badge {
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  background: rgba(201,168,76,0.15); color: var(--gold); padding: 3px 8px;
+  display: inline-block; margin-top: 8px; border: 1px solid var(--border);
+}
+.menu-item-price {
+  font-family: 'Playfair Display', serif; font-size: 20px;
+  color: var(--gold); white-space: nowrap; font-weight: 600;
+  flex-shrink: 0;
+}
+.menu-item-price small { font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 300; }
+
+/* ────────────────── GALLERY ────────────────── */
+#gallery { background: var(--black); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: 4px; max-width: 1300px; margin: 48px auto 0;
+}
+.gallery-item {
+  overflow: hidden; position: relative; cursor: pointer;
+}
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(5) { grid-column: span 2; }
+.gallery-item img {
+  width: 100%; height: 100%; min-height: 240px;
+  object-fit: cover; display: block;
+  transition: transform 0.6s ease, filter 0.4s;
+  filter: brightness(0.85);
+}
+.gallery-item:hover img { transform: scale(1.08); filter: brightness(1); }
+.gallery-item-overlay {
+  position: absolute; inset: 0; background: rgba(201,168,76,0);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.4s;
+}
+.gallery-item:hover .gallery-item-overlay { background: rgba(201,168,76,0.15); }
+.gallery-item-overlay svg { opacity: 0; transform: scale(0.7); transition: all 0.4s; }
+.gallery-item:hover .gallery-item-overlay svg { opacity: 1; transform: scale(1); }
+
+/* ────────────────── RESERVATION ────────────────── */
+#reservation { background: var(--black-mid); }
+.reservation-wrap {
+  max-width: 900px; margin: 0 auto; display: grid;
+  grid-template-columns: 1fr 1.5fr; gap: clamp(40px, 6vw, 80px); align-items: start;
+}
+.reservation-info h3 {
+  font-family: 'Playfair Display', serif; font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600; color: var(--text-main); margin-bottom: 20px;
+}
+.reservation-info p { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; line-height: 1.9; }
+.info-list { list-style: none; }
+.info-list li {
+  display: flex; align-items: center; gap: 14px;
+  color: var(--text-muted); font-size: 13px; padding: 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.info-list li:last-child { border-bottom: none; }
+.info-list .icon { color: var(--gold); font-size: 16px; flex-shrink: 0; width: 20px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: span 2; }
+.form-group label {
+  font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-dim);
+}
+.form-group input, .form-group select, .form-group textarea {
+  background: var(--charcoal); border: 1px solid var(--border);
+  color: var(--text-main); padding: 14px 16px;
+  font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 300;
+  outline: none; transition: border-color 0.3s; width: 100%;
+  -webkit-appearance: none; appearance: none; border-radius: 0;
+}
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+  cursor: pointer;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-dim); }
+.form-group textarea { resize: none; min-height: 90px; }
+.btn-submit {
+  width: 100%; padding: 18px; background: var(--gold); color: var(--black);
+  border: none; font-family: 'Jost', sans-serif; font-size: 11px;
+  letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500;
+  cursor: pointer; transition: all 0.3s; margin-top: 8px;
+}
+.btn-submit:hover { background: var(--gold-light); box-shadow: 0 8px 30px rgba(201,168,76,0.35); }
+.form-notice { font-size: 11px; color: var(--text-dim); text-align: center; margin-top: 12px; }
+
+/* ────────────────── CONTACT ────────────────── */
+#contact { background: var(--black-soft); }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(40px, 6vw, 80px);
+  max-width: 1200px; margin: 48px auto 0; align-items: start;
+}
+.contact-cards { display: grid; gap: 16px; }
+.contact-card {
+  background: var(--charcoal); padding: 28px; border: 1px solid var(--border-soft);
+  display: flex; gap: 20px; align-items: flex-start;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.contact-card:hover { border-color: var(--gold); transform: translateX(4px); }
+.card-icon {
+  width: 44px; height: 44px; background: rgba(201,168,76,0.1);
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 18px; flex-shrink: 0;
+}
+.card-content h4 {
+  font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+.card-content p, .card-content a {
+  font-size: 14px; color: var(--text-muted); text-decoration: none; line-height: 1.7;
+  transition: color 0.3s;
+}
+.card-content a:hover { color: var(--gold); }
+.map-container {
+  border: 1px solid var(--border); overflow: hidden; height: 100%; min-height: 400px;
+}
+.map-container iframe { width: 100%; height: 100%; min-height: 400px; border: none; display: block; filter: grayscale(30%) contrast(1.1); }
+
+/* ────────────────── FOOTER ────────────────── */
+footer {
+  background: var(--black); border-top: 1px solid var(--border);
+  padding: 60px 5% 0;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px;
+  max-width: 1200px; margin: 0 auto; padding-bottom: 48px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.footer-brand .nav-logo { font-size: 22px; margin-bottom: 16px; }
+.footer-brand p { font-size: 13px; color: var(--text-dim); line-height: 1.8; max-width: 280px; }
+.footer-social { display: flex; gap: 10px; margin-top: 24px; }
+.social-btn {
+  width: 38px; height: 38px; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); text-decoration: none; font-size: 14px;
+  transition: all 0.3s;
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+.footer-col h5 {
+  font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: 13px; color: var(--text-dim); text-decoration: none; transition: color 0.3s;
+}
+.footer-col ul li a:hover { color: var(--gold); }
+.hours-list { list-style: none; }
+.hours-list li {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--text-dim); padding: 6px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.hours-list li:last-child { border-bottom: none; }
+.hours-list .day { color: var(--text-muted); }
+.hours-list .open { color: var(--gold); font-size: 10px; letter-spacing: 0.1em; }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  padding: 20px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 11px; color: var(--text-dim); letter-spacing: 0.05em; }
+.footer-bottom a { color: var(--gold); text-decoration: none; }
+
+/* ────────────────── WHATSAPP BTN ────────────────── */
+.whatsapp-float {
+  position: fixed; bottom: 32px; right: 32px; z-index: 900;
+  background: #25D366; color: white;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: all 0.3s; font-size: 26px;
+}
+.whatsapp-float:hover { transform: scale(1.1) translateY(-3px); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+.whatsapp-float .wa-tooltip {
+  position: absolute; right: 70px; top: 50%; transform: translateY(-50%);
+  background: var(--charcoal); color: var(--text-main);
+  padding: 8px 14px; font-size: 12px; letter-spacing: 0.05em;
+  white-space: nowrap; border: 1px solid var(--border);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.whatsapp-float:hover .wa-tooltip { opacity: 1; }
+
+/* ────────────────── ANIMATIONS ────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ────────────────── TOAST ────────────────── */
+.toast {
+  position: fixed; bottom: 100px; right: 32px; z-index: 1100;
+  background: var(--gold); color: var(--black);
+  padding: 14px 24px; font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+  transform: translateY(20px); opacity: 0; transition: all 0.4s;
+  pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ────────────────── LIGHTBOX ────────────────── */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.93);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.lightbox.open { opacity: 1; pointer-events: all; }
+.lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+.lightbox-close {
+  position: absolute; top: 24px; right: 28px;
+  background: none; border: 1px solid var(--border); color: var(--text-muted);
+  width: 40px; height: 40px; font-size: 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+}
+.lightbox-close:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ────────────────── RESPONSIVE ────────────────── */
+@media (max-width: 1024px) {
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .gallery-item:nth-child(5) { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links, .btn-reserve-nav { display: none; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-img-accent { display: none; }
+  .about-badge-float { display: none; }
+  .reservation-wrap { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .gallery-item:nth-child(5) { grid-column: span 2; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: span 1; }
+  .about-stats { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 480px) {
+  .menu-tabs { width: 100%; flex-direction: column; }
+  .menu-tab { border-right: none; border-bottom: 1px solid var(--border); }
+  .menu-tab:last-child { border-bottom: none; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .whatsapp-float { bottom: 20px; right: 20px; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- ──────── NAV ──────── -->
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Fancy Ray<span>Restaurant · Ghana</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀</button>
+    <a href="#reservation" class="btn-reserve-nav">Reserve a Table</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#menu" class="mobile-link">Menu</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#reservation" class="mobile-link">Reserve</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ──────── HERO ──────── -->
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Atwima Brofoyedur · Ghana</div>
+    <h1 class="hero-title">Fancy Ray<em>Restaurant</em></h1>
+    <p class="hero-tagline">Experience Taste Like Never Before</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#reservation" class="btn-secondary">Reserve a Table</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ──────── ABOUT ──────── -->
+
+<section id="about">
+  <div class="about-grid container">
+    <div class="about-img-wrap reveal-left">
+      <img
+        class="about-img-main"
+        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80"
+        alt="Fancy Ray Restaurant interior"
+        loading="lazy"
+      />
+      <img
+        class="about-img-accent"
+        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80"
+        alt="Fine dining dish"
+        loading="lazy"
+      />
+      <div class="about-badge-float">
+        <span class="num">10+</span>
+        <span class="lbl">Years of<br>Excellence</span>
+      </div>
+    </div>
+    <div class="about-text reveal-right">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">Where Tradition<br>Meets <em>Elegance</em></h2>
+      <div class="gold-rule"></div>
+      <p>Born from a deep love of Ghanaian culture and culinary craft, Fancy Ray Restaurant is a celebration of flavour, heritage, and community. Nestled in the heart of Atwima Brofoyedur, we opened our doors with one simple promise — to serve food that truly moves the soul.</p>
+      <p>Our kitchen is led by passionate chefs who blend the bold, earthy richness of authentic local cuisine with the refined finesse of continental cooking. Every dish is prepared with hand-selected ingredients, slow-cooked care, and an unwavering commitment to excellence.</p>
+      <p>Whether you're joining us for a quiet dinner, a family celebration, or a business lunch, we promise an experience that transcends the meal itself.</p>
+      <div class="about-stats">
+        <div class="stat-item">
+          <span class="stat-num">50+</span>
+          <div class="stat-lbl">Menu Items</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">10k+</span>
+          <div class="stat-lbl">Happy Guests</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">4.9★</span>
+          <div class="stat-lbl">Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── MENU ──────── -->
+
+<section id="menu">
+  <div class="text-center reveal">
+    <span class="section-label">Culinary Selection</span>
+    <h2 class="section-title">Our <em>Menu</em></h2>
+    <div class="gold-rule center"></div>
+    <p class="section-sub">From soulful local stews to elegant continental plates — crafted fresh, served with pride.</p>
+  </div>
+  <div class="menu-tabs" role="tablist">
+    <button class="menu-tab active" data-tab="local" role="tab">🍲 Local Dishes</button>
+    <button class="menu-tab" data-tab="continental" role="tab">🍽 Continental</button>
+    <button class="menu-tab" data-tab="grills" role="tab">🔥 Grills & Sides</button>
+    <button class="menu-tab" data-tab="drinks" role="tab">🍹 Drinks</button>
+  </div>
+  <div class="menu-grid">
+    <!-- LOCAL -->
+    <div class="menu-panel active" data-panel="local">
+      <div class="menu-item"><div class="menu-item-info"><h4>Fufu & Light Soup</h4><p>Hand-pounded fufu in aromatic tomato-pepper light soup with assorted meat</p><span class="menu-item-badge">Signature</span></div><div class="menu-item-price">GH₵<small>45</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Jollof Rice & Chicken</h4><p>Smoky long-grain Jollof with fried or grilled chicken, coleslaw & kelewele</p><span class="menu-item-badge">Fan Favourite</span></div><div class="menu-item-price">GH₵<small>55</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Waakye Special</h4><p>Rice & beans with wele, boiled egg, spaghetti, gari, shito & fish stew</p></div><div class="menu-item-price">GH₵<small>40</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Banku & Tilapia</h4><p>Fermented corn banku with grilled whole tilapia, fresh pepper & onion sauce</p><span class="menu-item-badge">Chef's Pick</span></div><div class="menu-item-price">GH₵<small>65</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Kenkey & Fried Fish</h4><p>Ga kenkey with crispy fried fish, garden eggs, tomato & shito</p></div><div class="menu-item-price">GH₵<small>35</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Groundnut Soup & Rice</h4><p>Rich peanut soup with tender chicken, served with steamed white rice</p></div><div class="menu-item-price">GH₵<small>50</small></div></div>
+    </div>
+    <!-- CONTINENTAL -->
+    <div class="menu-panel" data-panel="continental">
+      <div class="menu-item"><div class="menu-item-info"><h4>Grilled Salmon Fillet</h4><p>Atlantic salmon, lemon-herb butter, sautéed vegetables, roasted potatoes</p><span class="menu-item-badge">Premium</span></div><div class="menu-item-price">GH₵<small>120</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Beef Tenderloin Steak</h4><p>200g AAA beef, mushroom sauce, garlic mash & seasonal greens</p><span class="menu-item-badge">Signature</span></div><div class="menu-item-price">GH₵<small>150</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Chicken Pasta Alfredo</h4><p>Penne in creamy Parmesan sauce with grilled chicken breast & garlic bread</p></div><div class="menu-item-price">GH₵<small>80</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Margherita Pizza</h4><p>Stone-baked thin crust with San Marzano tomato, fresh mozzarella & basil</p></div><div class="menu-item-price">GH₵<small>90</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Caesar Salad</h4><p>Crisp romaine, house-made dressing, croutons, shaved Parmesan</p></div><div class="menu-item-price">GH₵<small>55</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Vegetable Stir Fry</h4><p>Seasonal vegetables wok-tossed in ginger-soy glaze, jasmine rice</p><span class="menu-item-badge">Vegan</span></div><div class="menu-item-price">GH₵<small>65</small></div></div>
+    </div>
+    <!-- GRILLS -->
+    <div class="menu-panel" data-panel="grills">
+      <div class="menu-item"><div class="menu-item-info"><h4>Suya Platter</h4><p>Spiced skewered beef & chicken suya with onions, peppers & kuli-kuli</p><span class="menu-item-badge">Bestseller</span></div><div class="menu-item-price">GH₵<small>85</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>BBQ Pork Ribs</h4><p>Slow-smoked rack of ribs, house BBQ glaze, coleslaw & fries</p><span class="menu-item-badge">Weekend Special</span></div><div class="menu-item-price">GH₵<small>130</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Grilled Whole Chicken</h4><p>Herb-marinated half chicken, jollof rice or fries & salad</p></div><div class="menu-item-price">GH₵<small>95</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Kelewele</h4><p>Spiced fried plantain with roasted peanuts — perfect as a side</p></div><div class="menu-item-price">GH₵<small>20</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Chips & Shito</h4><p>Crispy golden fries with Fancy Ray's signature shito sauce</p></div><div class="menu-item-price">GH₵<small>18</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Grilled Corn</h4><p>Fresh sweet corn char-grilled with chilli-butter and lime</p></div><div class="menu-item-price">GH₵<small>15</small></div></div>
+    </div>
+    <!-- DRINKS -->
+    <div class="menu-panel" data-panel="drinks">
+      <div class="menu-item"><div class="menu-item-info"><h4>Sobolo (Hibiscus)</h4><p>House-made chilled zobo with ginger, cloves & pineapple — glass or jug</p><span class="menu-item-badge">House Favourite</span></div><div class="menu-item-price">GH₵<small>15</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Freshly Blended Juices</h4><p>Watermelon, mango, pineapple, papaya — all natural, no added sugar</p></div><div class="menu-item-price">GH₵<small>20</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Chapman Cocktail</h4><p>Club soda, grenadine, Angostura bitters, orange & lemon over ice</p></div><div class="menu-item-price">GH₵<small>25</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Sparkling Mineral Water</h4><p>Chilled 750ml — local or imported brands available</p></div><div class="menu-item-price">GH₵<small>12</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Craft Beer</h4><p>Rotating selection of local craft and imported lager on tap</p></div><div class="menu-item-price">GH₵<small>35</small></div></div>
+      <div class="menu-item"><div class="menu-item-info"><h4>Premium Coffee</h4><p>Espresso, Americano, Cappuccino — Ghanaian single-origin beans</p><span class="menu-item-badge">Local Origin</span></div><div class="menu-item-price">GH₵<small>22</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── GALLERY ──────── -->
+
+<section id="gallery">
+  <div class="text-center reveal">
+    <span class="section-label">Visual Story</span>
+    <h2 class="section-title">A Feast for <em>the Eyes</em></h2>
+    <div class="gold-rule center"></div>
+    <p class="section-sub">Every corner of Fancy Ray is designed to delight — from plate to ambiance.</p>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=85">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Fine dining experience" loading="lazy" />
+      <div class="gallery-item-overlay"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div>
+    </div>
+    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=85">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Signature dish" loading="lazy" />
+      <div class="gallery-item-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div>
+    </div>
+    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=85">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&q=80" alt="Restaurant bar" loading="lazy" />
+      <div class="gallery-item-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div>
+    </div>
+    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=85">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80" alt="Gourmet salad" loading="lazy" />
+      <div class="gallery-item-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div>
+    </div>
+    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800&q=85">
+      <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800&q=80" alt="Cocktails and drinks" loading="lazy" />
+      <div class="gallery-item-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div>
+    </div>
+    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=800&q=85">
+      <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=500&q=80" alt="Plated dessert" loading="lazy" />
+      <div class="gallery-item-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div>
+    </div>
+    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=85">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80" alt="Dining tables" loading="lazy" />
+      <div class="gallery-item-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── RESERVATION ──────── -->
+
+<section id="reservation">
+  <div class="text-center reveal">
+    <span class="section-label">Book a Table</span>
+    <h2 class="section-title">Make a <em>Reservation</em></h2>
+    <div class="gold-rule center"></div>
+  </div>
+  <div class="reservation-wrap">
+    <div class="reservation-info reveal-left">
+      <h3>Reserve your seat at Fancy Ray</h3>
+      <p>For an unforgettable dining experience, book your table in advance. We accommodate intimate dinners, celebrations, and large gatherings with equal care.</p>
+      <ul class="info-list">
+        <li><span class="icon">📞</span><span>055 702 2470</span></li>
+        <li><span class="icon">📍</span><span>J83Q+3V8, Atwima Brofoyedur, Ghana</span></li>
+        <li><span class="icon">🕐</span><span>Mon–Fri: 11:00 AM – 10:00 PM</span></li>
+        <li><span class="icon">🕐</span><span>Sat–Sun: 9:00 AM – 11:00 PM</span></li>
+        <li><span class="icon">✉</span><span>info@fancyrayrestaurant.com</span></li>
+      </ul>
+    </div>
+    <div class="reveal-right">
+      <form id="reservationForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" name="phone" placeholder="e.g. 055 000 0000" required />
+          </div>
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" name="date" required />
+          </div>
+          <div class="form-group">
+            <label>Time *</label>
+            <select name="time" required>
+              <option value="" disabled selected>Select time</option>
+              <option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+              <option>12:00 PM</option><option>01:00 PM</option><option>02:00 PM</option>
+              <option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option>
+              <option>06:00 PM</option><option>07:00 PM</option><option>08:00 PM</option>
+              <option>09:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests *</label>
+            <select name="guests" required>
+              <option value="" disabled selected>Select guests</option>
+              <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+              <option>4 Guests</option><option>5 Guests</option><option>6 Guests</option>
+              <option>7–10 Guests</option><option>10+ Guests (Group)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occasion</label>
+            <select name="occasion">
+              <option value="" disabled selected>Select occasion</option>
+              <option>Regular Dining</option><option>Birthday</option><option>Anniversary</option>
+              <option>Business Lunch</option><option>Wedding Dinner</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Special Requests</label>
+            <textarea name="notes" placeholder="Dietary requirements, special arrangements…"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">Confirm Reservation</button>
+        <p class="form-notice">We'll confirm your booking via phone within 2 hours.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── CONTACT ──────── -->
+
+<section id="contact">
+  <div class="text-center reveal">
+    <span class="section-label">Find Us</span>
+    <h2 class="section-title">Visit <em>Fancy Ray</em></h2>
+    <div class="gold-rule center"></div>
+    <p class="section-sub">We'd love to welcome you to our table. Find us in the heart of Atwima Brofoyedur.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-cards reveal-left">
+      <div class="contact-card">
+        <div class="card-icon">📍</div>
+        <div class="card-content">
+          <h4>Address</h4>
+          <p>J83Q+3V8, Atwima Brofoyedur<br>Ashanti Region, Ghana</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="card-icon">📞</div>
+        <div class="card-content">
+          <h4>Phone</h4>
+          <a href="tel:+233557022470">055 702 2470</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="card-icon">✉</div>
+        <div class="card-content">
+          <h4>Email</h4>
+          <a href="mailto:info@fancyrayrestaurant.com">info@fancyrayrestaurant.com</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="card-icon">🕐</div>
+        <div class="card-content">
+          <h4>Opening Hours</h4>
+          <p>Mon – Fri: 11:00 AM – 10:00 PM<br>Sat – Sun: 9:00 AM – 11:00 PM</p>
+        </div>
+      </div>
+    </div>
+    <div class="map-container reveal-right">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.5!2d-1.68!3d6.62!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAtwima+Brofoyedur!5e0!3m2!1sen!2sgh!4v1"
+        allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Fancy Ray Restaurant Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── FOOTER ──────── -->
+
+<footer>
+  <div class="footer-grid container">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">Fancy Ray<span>Restaurant · Ghana</span></a>
+      <p>Where every meal is a celebration of flavour, culture, and warmth. We don't just serve food — we craft memories.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Facebook">f</a>
+        <a href="#" class="social-btn" aria-label="Instagram">ig</a>
+        <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+        <a href="https://wa.me/233557022470" class="social-btn" aria-label="WhatsApp">wa</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reservation">Reserve a Table</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Menu Highlights</h5>
+      <ul>
+        <li><a href="#menu">Local Dishes</a></li>
+        <li><a href="#menu">Continental Meals</a></li>
+        <li><a href="#menu">Grills & Sides</a></li>
+        <li><a href="#menu">Cocktails & Drinks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Opening Hours</h5>
+      <ul class="hours-list">
+        <li><span class="day">Mon – Fri</span><span class="open">11AM – 10PM</span></li>
+        <li><span class="day">Saturday</span><span class="open">9AM – 11PM</span></li>
+        <li><span class="day">Sunday</span><span class="open">9AM – 11PM</span></li>
+        <li><span class="day">Public Holidays</span><span class="open">10AM – 9PM</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <p>© 2025 Fancy Ray Restaurant. All rights reserved.</p>
+    <p>Made with ♥ in <a href="#">Ghana</a></p>
+  </div>
+</footer>
+
+<!-- ──────── FLOATING WHATSAPP ──────── -->
+
+<a href="https://wa.me/233557022470?text=Hello%20Fancy%20Ray%20Restaurant!%20I%27d%20like%20to%20make%20an%20order." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Order via WhatsApp">
+  <span class="wa-tooltip">Order on WhatsApp</span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ──────── LIGHTBOX ──────── -->
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <img src="" alt="Gallery image" id="lightboxImg" />
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+</div>
+
+<!-- ──────── TOAST ──────── -->
+
+<div class="toast" id="toast" role="alert"></div>
+
+<script>
+  // ── Theme Toggle ──
+  const themeToggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  let isDark = true;
+  themeToggle.addEventListener('click', () => {
+    isDark = !isDark;
+    html.setAttribute('data-theme', isDark ? '' : 'light');
+    themeToggle.textContent = isDark ? '☀' : '🌙';
+  });
+
+  // ── Navbar Scroll ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Mobile Nav ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ── Hero load animation ──
+  document.getElementById('hero').classList.add('loaded');
+
+  // ── Menu Tabs ──
+  const tabs = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // ── Gallery Lightbox ──
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      lightboxImg.src = item.dataset.src;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // ── Form Submission ──
+  const form = document.getElementById('reservationForm');
+  const toast = document.getElementById('toast');
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = form.querySelector('[name="name"]').value.trim();
+    const phone = form.querySelector('[name="phone"]').value.trim();
+    const date = form.querySelector('[name="date"]').value;
+    const time = form.querySelector('[name="time"]').value;
+    const guests = form.querySelector('[name="guests"]').value;
+    if (!name || !phone || !date || !time || !guests) {
+      showToast('Please fill in all required fields.');
+      return;
+    }
+    showToast(`🎉 Thank you, ${name}! Your table for ${guests} on ${date} at ${time} is confirmed.`);
+    form.reset();
+  });
+
+  // ── Set min date ──
+  const dateInput = form.querySelector('[name="date"]');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+
+  // ── Scroll Reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
